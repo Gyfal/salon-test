@@ -1,16 +1,32 @@
-
-local sw,sh = guiGetScreenSize()
-local screenWidth, screenHeight = guiGetScreenSize() 
-local center = Vector2(sw/2, sh/2);
-local myImage = dxCreateTexture( "img/123.png" )  -- Create texture
-local rad = math.rad
-local font = dxCreateFont("JosefinSans.ttf", 16)
 local animka = 4;
+local rad = math.rad
+local sw,sh = guiGetScreenSize()
+local screenWidth, screenHeight = sw,sh;
+local center = Vector2(sw/2, sh/2);
+local font = dxCreateFont("JosefinSans.ttf", 16)
+
 local keyApply =  "mouse1" -- click 
-local tz = {}
-local menuItem = {}
-local prew = {}
-local anims, builtins = {}, {"Linear", "InQuad", "OutQuad", "InOutQuad", "OutInQuad", "InElastic", "OutElastic", "InOutElastic", "OutInElastic", "InBack", "OutBack", "InOutBack", "OutInBack", "InBounce", "OutBounce", "InOutBounce", "OutInBounce", "SineCurve", "CosineCurve"}
+local tz = {};
+local prew = {};
+local anims = {};
+local menuItem = {};
+
+local GLOBAL_RADIUS = 80; -- Размер кружка
+
+-- Фото для кружков
+local pictures = {
+    dxCreateTexture( "img/123.png" );
+}
+
+-- Сами круги 
+local cycle = {
+    [1] = {pictures[1], "label 1"};
+    [2] = {pictures[1], "label 2"};
+    [3] = {pictures[1], "label 3"};
+    [4] = {pictures[1], "label 4"};
+    [5] = {pictures[1], "label 5"};
+    -- [6] = {pictures[1], "label 6"};
+}
 
 
 function menu(pos, radius, img, text, id)
@@ -171,7 +187,7 @@ function onCircle()
     end
 
     -- START Radial menu
-    local numItem = 5;
+    local numItem = #cycle;
     local radius = 160;
     local localAngle = 0;
     local angle = 360/numItem;
@@ -182,7 +198,7 @@ function onCircle()
         local newX = center.x + (radius * math.sin(angl))
         local newY = center.y + (radius * math.cos(angl))
         setTimer(function()
-            table.insert(tz, menu(Vector2(newX,newY), 80, myImage, "label" .. i, i));
+            table.insert(tz, menu(Vector2(newX,newY), GLOBAL_RADIUS, cycle[i][1], cycle[i][2], i));
         end, 50 * i, 1)
     end 
     showCursor(true)
