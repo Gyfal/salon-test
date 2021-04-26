@@ -99,7 +99,7 @@ addEventHandler ( "onPlayerJoin", root, giveCar )
 
 
 addEventHandler ( "onPlayerQuit", root, function()
-    if getElementData(source, "vehicle") then 
+    if getElementData(source, "vehicle") and isElement(getElementData(source, "vehicle")) then 
         destroyElement(getElementData(source, "vehicle"))
     end
 end)

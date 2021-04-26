@@ -292,7 +292,7 @@ function ()
         dxDrawTextOnElement(v[1],v[2],v[3],v[4],1,15,236,147,106,255,2,"default")
     end
     if rex["carID"] then
-        local nameCar = getVehicleNameFromID(GLOBAL_VEHICLE[rex["carID"]]["id"])
+        local nameCar = getVehicleNameFromModel(GLOBAL_VEHICLE[rex["carID"]]["id"])
         local price   =   GLOBAL_VEHICLE[rex["carID"]]["price"]
         dxDrawText(("%s : %d$"):format(nameCar, price), center.x + 380, center.y - 300, 500, 500, BLACK, 5 , "arial", "center", "top",false,false,false,true)
     end 

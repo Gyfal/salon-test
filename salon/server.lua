@@ -13,6 +13,8 @@ addEvent("cancel", true)
 
 addEventHandler("changeNumber",resourceRoot, function(newNumber)
     local client = client;
+    local newNumber = lower(newNumber)
+    if not pregFind(newNumber, "^[a-zа-я]{1}[0-9]{3}[a-zа-я]{2}[0-9]{3}", 16) then outputChatBox ("#FF0000[Ошибка] #FFFFFFНеправильно указан формат номера", client, 255, 255, 255, true ) return false end;
     if isPlayerHaveAuto(client) then 
         dbQuery(function(qh)
             local result = dbPoll(qh, -1)
@@ -37,7 +39,7 @@ addEventHandler("sellCar", resourceRoot, function()
     if isPlayerHaveAuto(client) then 
         outputChatBox ("#1FF000[Успешно] #FFFFFFВы продали автомобиль", client, 255, 255, 255, true )
         dbExec(getDB(), "DELETE FROM `data` WHERE `serial` = ?", getPlayerSerial(client))
-        if getElementData(client, "vehicle") then 
+        if isElement(getElementData(client, "vehicle"))  then 
             destroyElement(getElementData(client, "vehicle"))
         end
         refresh()   
@@ -59,6 +61,11 @@ addEventHandler("buyCar", resourceRoot, function(idCar, number, color)
             outputChatBox ("#FF0000[Ошибка] #FFFFFFУ вас недостаточно денег", client, 255, 255, 255, true )
         end
     end 
+end)
+
+addCommandHandler("tp", function(user)
+    setElementDimension(user, 0)
+    setElementPosition(user, GLOBAL_PICKUP[1][1] - 2, GLOBAL_PICKUP[1][2] -2, GLOBAL_PICKUP[1][3])
 end)
 
 -- Поиск номера и оформление авто
@@ -110,11 +117,6 @@ addEventHandler("cancel", resourceRoot, resetSP)
 
 
 
--- Вызыв окна ошибки
-function msg(text, client)
-    triggerClientEvent(client,"Warn",client, "Server",text)
-end 
-
 
 local markers = {}
 -- Создание маркеров входа
@@ -138,7 +140,7 @@ addEventHandler("onPickupHit", markers[1] , function(user)
    print(virtual[user])
    setElementInterior ( user, 1 )
    setElementDimension(user, virtual[user])
-   setElementPosition ( user, 1400, -18, 1003 + 0.2 )
+   setElementPosition ( user, 1400, -18, 1003 + 20 )
    setElementFrozen(user, true)
    fadeCamera(user, true, 5)
    setCameraMatrix(user, 1400, -18, 1003 + 1, 515, 150, 700 )
