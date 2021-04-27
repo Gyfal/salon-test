@@ -1,7 +1,0 @@
-<meta>
-    <script src="client.lua" type="client" cache="false" />
-    <script src="shared.lua" type="shared" cache="false" />
-    <file src="JosefinSans.ttf" />
-    <file src="img/123.png" />
-    <min_mta_version client="1.5.7-9.20447"></min_mta_version>
-</meta>
