@@ -1,14 +1,13 @@
 <meta>
-  <info name="AutoShop" type="script" version="0.2"/>
-  <min_mta_version server="1.5.4-9.11342" client="1.5.7-9.20157" />
-  <oop>true</oop>
-  
-  <script src="shared.lua" type="shared" />
-  <script src="client.lua" cache="false" type="client"/>
-  <script src="s_db.lua" type="server"/>
-  <script src="server.lua" type="server"/>
-  
-  <file src = "img/number.png"/>
-  <file src = "font/verdana.ttf"/>
-  <include resource = "dgs" />
+    <info name="AutoShop" type="script" />
+    <min_mta_version server="1.5.4-9.11342" client="1.5.7-9.20157" />
+    <include resource="dgs" />
+
+    <script src="ShSalon.lua" type="shared" />
+    <script src="SSalonStorage.lua" type="server" />
+    <script src="SSalon.lua" type="server" />
+    <script src="CUISalon.lua" type="client" />
+    <script src="CSalon.lua" type="client" />
+
+    <file src="img/number.png" />
 </meta>
